@@ -1,0 +1,67 @@
+/* ==========================================================================
+   3-LAYER DESIGN TOKEN SYSTEM (Primitive -> Semantic -> Component)
+   ========================================================================== */
+:root {
+  /* 1. PRIMITIVE TOKENS */
+  --raw-obsidian-950: #07080d;
+  --raw-obsidian-900: #0c0f18;
+  --raw-obsidian-850: #111624;
+  --raw-obsidian-800: #181f33;
+  --raw-slate-100: #f4f6fb;
+  --raw-slate-300: #c5cde0;
+  --raw-slate-400: #9aa5be;
+  --raw-cyan-400: #22d3ee;
+  --raw-cyan-300: #67e8f9;
+  --raw-indigo-400: #818cf8;
+  --raw-emerald-400: #34d399;
+  --raw-rose-400: #fb7185;
+
+  /* 2. SEMANTIC TOKENS */
+  --bg-canvas: var(--raw-obsidian-950);
+  --bg-surface: rgba(17, 22, 36, 0.72);
+  --bg-surface-solid: var(--raw-obsidian-850);
+  --bg-elevated: rgba(24, 31, 51, 0.86);
+
+  --text-primary: var(--raw-slate-100);
+  --text-secondary: var(--raw-slate-300);
+  --text-muted: var(--raw-slate-400);
+  --text-on-accent: var(--raw-obsidian-950);
+
+  --accent-primary: var(--raw-cyan-400);
+  --accent-primary-hover: var(--raw-cyan-300);
+  --accent-secondary: var(--raw-indigo-400);
+  --status-success: var(--raw-emerald-400);
+  --status-error: var(--raw-rose-400);
+
+  --border-subtle: rgba(197, 205, 224, 0.12);
+  --border-strong: rgba(34, 211, 238, 0.36);
+  --focus-ring: 0 0 0 3px rgba(34, 211, 238, 0.45);
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* 3. COMPONENT TOKENS */
+  --nav-height: 72px;
+  --touch-target: 44px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 20px 50px -18px rgba(0, 0, 0, 0.7);
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,10 @@
+{
+  "name": "3d-spatial-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D Developer & Designer Portfolio built with Three.js and Design Tokens",
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000",
+    "preview": "npx --yes serve . -l 4173"
+  }
+}

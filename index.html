@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive 3D Portfolio</title>
+    <meta
+      name="description"
+      content="Interactive 3D creative developer portfolio featuring WebGL experiences, design systems, and full-stack case studies."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand-mark" href="./index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span data-brand>YOUR.STUDIO</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="./index.html" aria-current="page">Home</a></li>
+            <li><a href="#work">Selected Work</a></li>
+            <li><a href="#skills">Capabilities</a></li>
+            <li><a href="./projects.html">All Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary" href="#contact">Hire Me</a>
+          <button
+            id="nav-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="mobile-menu-header">
+        <span class="brand-mark" data-brand>YOUR.STUDIO</span>
+        <button id="mobile-menu-close" class="icon-btn" type="button" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-menu-list">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="#work">Selected Work</a></li>
+        <li><a href="#skills">Capabilities</a></li>
+        <li><a href="./projects.html">All Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <main id="main-content">
+      <!-- Interactive 3D Hero -->
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-canvas-wrap" aria-hidden="true">
+          <canvas id="hero-canvas"></canvas>
+        </div>
+
+        <div class="container">
+          <div class="hero-content">
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="hero-availability">Available for Q1 2027 projects</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span id="hero-name">[Your Name]</span><br />
+              <span id="hero-role" class="gradient-text">Creative Developer &amp; 3D Web Architect</span>
+            </h1>
+
+            <p id="hero-tagline" class="hero-subtitle">
+              I design and engineer interactive WebGL experiences, accessible design systems, and high-converting full-stack web products.
+            </p>
+
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#work">
+                Explore Selected Work
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="./projects.html">Full 3D Archive</a>
+            </div>
+
+            <p class="hero-hint">Move your cursor to orbit the 3D crystal artifact.</p>
+
+            <div id="hero-metrics" class="metrics-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento 3D Projects -->
+      <section id="work" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">01 / Selected Work</p>
+              <h2 class="section-title">Interactive Case Studies</h2>
+            </div>
+            <div id="project-filters" class="filter-row" role="group" aria-label="Filter projects by category"></div>
+          </div>
+
+          <div id="projects-grid" class="bento-grid"></div>
+        </div>
+      </section>
+
+      <!-- Capabilities & Experience -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">02 / Capabilities</p>
+              <h2 class="section-title">Engineering &amp; Design Stack</h2>
+            </div>
+          </div>
+          <div id="skills-grid" class="skills-grid"></div>
+
+          <div style="margin-top: var(--space-12);">
+            <h3 class="eyebrow" style="margin-bottom: var(--space-4);">Experience Timeline</h3>
+            <ol id="timeline-list" class="timeline-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="contact-grid">
+            <div>
+              <p class="eyebrow">03 / Start a Project</p>
+              <h2 class="section-title" style="margin-bottom: var(--space-4);">Let’s build something memorable in 3D.</h2>
+              <p style="color: var(--text-secondary); margin: 0 0 var(--space-6);">
+                Have a product launch, portfolio redesign, or interactive WebGL concept? Send a message or copy my direct email below.
+              </p>
+              <button id="copy-email-btn" type="button" class="btn btn-ghost">
+                Copy Direct Email
+              </button>
+            </div>
+
+            <form id="contact-form" class="glass-panel form-grid" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="contact-name">Your Name</label>
+                <input id="contact-name" class="field-control" type="text" name="name" autocomplete="name" required />
+                <span id="error-name" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="contact-email">Email Address</label>
+                <input id="contact-email" class="field-control" type="email" name="email" autocomplete="email" required />
+                <span id="error-email" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="contact-message">Project Details</label>
+                <textarea id="contact-message" class="field-control" name="message" required></textarea>
+                <span id="error-message" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div id="form-status" class="form-status" role="status" hidden></div>
+
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
+          © <span id="footer-year"></span> <span data-brand>YOUR.STUDIO</span>. Built with semantic design tokens &amp; Three.js.
+        </p>
+        <div id="social-links" class="social-row"></div>
+      </div>
+    </footer>
+
+    <!-- Accessible Case-Study Modal -->
+    <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <span class="eyebrow" style="margin:0;">Project Deep Dive</span>
+          <button id="modal-close" class="icon-btn" type="button" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>

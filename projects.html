@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Projects · Interactive 3D Portfolio</title>
+    <meta name="description" content="Complete archive of 3D WebGL, design system, and full-stack projects." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="ambient-canvas-wrap" aria-hidden="true">
+      <canvas id="ambient-canvas"></canvas>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand-mark" href="./index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span data-brand>YOUR.STUDIO</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./index.html#work">Selected Work</a></li>
+            <li><a href="./index.html#skills">Capabilities</a></li>
+            <li><a href="./projects.html" aria-current="page">All Projects</a></li>
+            <li><a href="./index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary" href="./index.html#contact">Hire Me</a>
+          <button
+            id="nav-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="mobile-menu-header">
+        <span class="brand-mark" data-brand>YOUR.STUDIO</span>
+        <button id="mobile-menu-close" class="icon-btn" type="button" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-menu-list">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./projects.html">All Projects</a></li>
+        <li><a href="./index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <main id="main-content" class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Archive</p>
+            <h1 class="section-title">All Shipped Work</h1>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;">
+            <label for="search-projects" class="sr-only">Search projects</label>
+            <input id="search-projects" class="search-input" type="search" placeholder="Search by title or tech..." />
+            <div id="project-filters" class="filter-row" role="group" aria-label="Filter projects by category"></div>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="bento-grid"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
+          © <span id="footer-year"></span> <span data-brand>YOUR.STUDIO</span>.
+        </p>
+        <div id="social-links" class="social-row"></div>
+      </div>
+    </footer>
+
+    <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <span class="eyebrow" style="margin:0;">Project Deep Dive</span>
+          <button id="modal-close" class="icon-btn" type="button" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>
